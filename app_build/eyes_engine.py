@@ -1,7 +1,6 @@
 import pygame
 import random
 import math
-import sys
 
 # Color Palette
 COLOR_BG = (13, 13, 17)        # Dark carbon graphite
@@ -105,7 +104,8 @@ class SingleEye:
 
         current_height = h * (1.0 - self.blink_progress)
         if self.blink_progress > 0.95:
-            pygame.draw.line(eye_surface, eye_color, (cx - w//3, cy), (cx + w//3, cy), 8)
+            line_thickness = max(2, int(w * 0.05))
+            pygame.draw.line(eye_surface, eye_color, (cx - w//3, cy), (cx + w//3, cy), line_thickness)
             return eye_surface
 
         # Render eye shapes based on emotion
@@ -209,7 +209,7 @@ class RobotEyes:
             self.font_sys = pygame.font.SysFont("Microsoft JhengHei", 20)
             self.font_title = pygame.font.SysFont("Segoe UI", 16)
             self.font_response = pygame.font.SysFont("Microsoft JhengHei", 24)
-        except:
+        except Exception:
             self.font_sys = pygame.font.Font(None, 24)
             self.font_title = pygame.font.Font(None, 20)
             self.font_response = pygame.font.Font(None, 28)
@@ -452,6 +452,13 @@ class RobotEyes:
                     self.entering_api_key = False
             elif event.key == pygame.K_BACKSPACE:
                 self.user_message = self.user_message[:-1]
+            elif event.key == pygame.K_v and pygame.key.get_mods() & pygame.KMOD_CTRL:
+                try:
+                    clip = pygame.scrap.get_text()
+                    if clip:
+                        self.user_message += clip
+                except Exception:
+                    pass
             elif event.key in [pygame.K_RETURN, pygame.K_KP_ENTER]:
                 msg = self.user_message.strip()
                 self.is_typing = False

@@ -1,0 +1,20 @@
+{
+  "ai_provider": "local",
+  "ai_api_key": "",
+  "ai_model": "qwen35b",
+  "ai_base_url": "http://192.168.6.90:8080/v1",
+  "voice_gender": "Female",
+  "mirror_tracking": true,
+  "show_camera": true,
+  "frontend_always_on_top": true,
+  "frontend_visible": true,
+  "frontend_width": 400,
+  "frontend_height": 600,
+  "frontend_x": 100,
+  "frontend_y": 100,
+  "ema_alpha": 0.15,
+  "face_recognition_enabled": true,
+  "face_greeting_cooldown": 60,
+  "api_key": "",
+  "model_name": "gemini-2.5-flash"
+}
